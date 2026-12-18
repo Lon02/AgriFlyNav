@@ -47,7 +47,7 @@ python3 evaluation/reproduce_paper_tables.py # Cross-check main paper tables and
 
 ## Full Asset Release
 
-The full UE5–AirSim packaged scenes, 76,915-frame dataset archive, and fine-tuned checkpoints will be hosted on Hugging Face / Zenodo and linked here upon manuscript acceptance.
+Large simulation assets, the full dataset, and model checkpoints will be linked here upon manuscript acceptance.
 
 ## License
 
