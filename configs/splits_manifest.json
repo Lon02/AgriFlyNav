@@ -1,0 +1,27 @@
+{
+  "benchmark": "AgriFlyNav",
+  "total_episodes": 3000,
+  "total_keyframes": 76915,
+  "unique_scenes": 72,
+  "reference_replay_ceiling": {
+    "accepted_episodes": 3000,
+    "arrival_rate_pct": 100.0,
+    "collisions": 0,
+    "max_terminal_position_error_m": 2.50
+  },
+  "task_counts": {
+    "crop_inspection": 594,
+    "anomaly_localization": 504,
+    "facility_navigation": 722,
+    "landmark_navigation": 700,
+    "long_horizon_navigation": 480
+  },
+  "splits": [
+    {"name": "train", "episodes": 1137, "keyframes": 28322, "scenes": 38, "role": "Model training"},
+    {"name": "val_seen", "episodes": 297, "keyframes": 7096, "scenes": 38, "role": "Checkpoint selection (shared training scenes)"},
+    {"name": "val_unseen", "episodes": 465, "keyframes": 12041, "scenes": 11, "role": "Unseen-scene analysis"},
+    {"name": "test_unseen", "episodes": 465, "keyframes": 12050, "scenes": 11, "role": "Primary held-out scene evaluation"},
+    {"name": "unseen_crop", "episodes": 469, "keyframes": 12135, "scenes": 11, "role": "Crop-variation generalization"},
+    {"name": "unseen_layout", "episodes": 167, "keyframes": 5271, "scenes": 1, "role": "Layout-specific stress test (single large-field scene)"}
+  ]
+}

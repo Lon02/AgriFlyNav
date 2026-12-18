@@ -1,0 +1,770 @@
+{
+  "deployed_endpoint_grounding": {
+    "val_seen": {
+      "n": 297,
+      "top1_hits": 136,
+      "top1_acc_pct": 45.79,
+      "top1_ci95_pct": [
+        40.21,
+        51.48
+      ],
+      "gate_passed_count": 3,
+      "tie_broken_count": 66,
+      "by_task": {
+        "anomaly_localization": {
+          "n": 50,
+          "hits": 9,
+          "acc_pct": 18.0
+        },
+        "crop_inspection": {
+          "n": 75,
+          "hits": 9,
+          "acc_pct": 12.0
+        },
+        "facility_navigation": {
+          "n": 73,
+          "hits": 55,
+          "acc_pct": 75.34
+        },
+        "landmark_navigation": {
+          "n": 68,
+          "hits": 53,
+          "acc_pct": 77.94
+        },
+        "long_horizon_navigation": {
+          "n": 31,
+          "hits": 10,
+          "acc_pct": 32.26
+        }
+      },
+      "by_route_length": {
+        "<400m": {
+          "crop_anomaly": {
+            "n": 61,
+            "hits": 10,
+            "acc_pct": 16.39
+          },
+          "facility_landmark": {
+            "n": 70,
+            "hits": 57,
+            "acc_pct": 81.43
+          },
+          "long_horizon": {
+            "n": 6,
+            "hits": 4,
+            "acc_pct": 66.67
+          }
+        },
+        ">=400m": {
+          "crop_anomaly": {
+            "n": 64,
+            "hits": 8,
+            "acc_pct": 12.5
+          },
+          "facility_landmark": {
+            "n": 71,
+            "hits": 51,
+            "acc_pct": 71.83
+          },
+          "long_horizon": {
+            "n": 25,
+            "hits": 6,
+            "acc_pct": 24.0
+          }
+        }
+      }
+    },
+    "val_unseen": {
+      "n": 465,
+      "top1_hits": 178,
+      "top1_acc_pct": 38.28,
+      "top1_ci95_pct": [
+        33.97,
+        42.78
+      ],
+      "gate_passed_count": 0,
+      "tie_broken_count": 93,
+      "by_task": {
+        "anomaly_localization": {
+          "n": 77,
+          "hits": 5,
+          "acc_pct": 6.49
+        },
+        "crop_inspection": {
+          "n": 91,
+          "hits": 13,
+          "acc_pct": 14.29
+        },
+        "facility_navigation": {
+          "n": 110,
+          "hits": 78,
+          "acc_pct": 70.91
+        },
+        "landmark_navigation": {
+          "n": 107,
+          "hits": 63,
+          "acc_pct": 58.88
+        },
+        "long_horizon_navigation": {
+          "n": 80,
+          "hits": 19,
+          "acc_pct": 23.75
+        }
+      },
+      "by_route_length": {
+        "<400m": {
+          "crop_anomaly": {
+            "n": 73,
+            "hits": 12,
+            "acc_pct": 16.44
+          },
+          "facility_landmark": {
+            "n": 80,
+            "hits": 62,
+            "acc_pct": 77.5
+          },
+          "long_horizon": {
+            "n": 11,
+            "hits": 7,
+            "acc_pct": 63.64
+          }
+        },
+        ">=400m": {
+          "crop_anomaly": {
+            "n": 95,
+            "hits": 6,
+            "acc_pct": 6.32
+          },
+          "facility_landmark": {
+            "n": 137,
+            "hits": 79,
+            "acc_pct": 57.66
+          },
+          "long_horizon": {
+            "n": 69,
+            "hits": 12,
+            "acc_pct": 17.39
+          }
+        }
+      }
+    },
+    "test_unseen": {
+      "n": 465,
+      "top1_hits": 193,
+      "top1_acc_pct": 41.51,
+      "top1_ci95_pct": [
+        37.11,
+        46.04
+      ],
+      "gate_passed_count": 1,
+      "tie_broken_count": 134,
+      "by_task": {
+        "anomaly_localization": {
+          "n": 77,
+          "hits": 11,
+          "acc_pct": 14.29
+        },
+        "crop_inspection": {
+          "n": 91,
+          "hits": 8,
+          "acc_pct": 8.79
+        },
+        "facility_navigation": {
+          "n": 109,
+          "hits": 81,
+          "acc_pct": 74.31
+        },
+        "landmark_navigation": {
+          "n": 108,
+          "hits": 73,
+          "acc_pct": 67.59
+        },
+        "long_horizon_navigation": {
+          "n": 80,
+          "hits": 20,
+          "acc_pct": 25.0
+        }
+      },
+      "by_route_length": {
+        "<400m": {
+          "crop_anomaly": {
+            "n": 80,
+            "hits": 13,
+            "acc_pct": 16.25
+          },
+          "facility_landmark": {
+            "n": 74,
+            "hits": 66,
+            "acc_pct": 89.19
+          },
+          "long_horizon": {
+            "n": 14,
+            "hits": 5,
+            "acc_pct": 35.71
+          }
+        },
+        ">=400m": {
+          "crop_anomaly": {
+            "n": 88,
+            "hits": 6,
+            "acc_pct": 6.82
+          },
+          "facility_landmark": {
+            "n": 143,
+            "hits": 88,
+            "acc_pct": 61.54
+          },
+          "long_horizon": {
+            "n": 66,
+            "hits": 15,
+            "acc_pct": 22.73
+          }
+        }
+      }
+    },
+    "unseen_crop": {
+      "n": 469,
+      "top1_hits": 229,
+      "top1_acc_pct": 48.83,
+      "top1_ci95_pct": [
+        44.33,
+        53.34
+      ],
+      "gate_passed_count": 1,
+      "tie_broken_count": 120,
+      "by_task": {
+        "anomaly_localization": {
+          "n": 77,
+          "hits": 25,
+          "acc_pct": 32.47
+        },
+        "crop_inspection": {
+          "n": 91,
+          "hits": 4,
+          "acc_pct": 4.4
+        },
+        "facility_navigation": {
+          "n": 113,
+          "hits": 93,
+          "acc_pct": 82.3
+        },
+        "landmark_navigation": {
+          "n": 108,
+          "hits": 84,
+          "acc_pct": 77.78
+        },
+        "long_horizon_navigation": {
+          "n": 80,
+          "hits": 23,
+          "acc_pct": 28.75
+        }
+      },
+      "by_route_length": {
+        "<400m": {
+          "crop_anomaly": {
+            "n": 73,
+            "hits": 19,
+            "acc_pct": 26.03
+          },
+          "facility_landmark": {
+            "n": 85,
+            "hits": 77,
+            "acc_pct": 90.59
+          },
+          "long_horizon": {
+            "n": 11,
+            "hits": 1,
+            "acc_pct": 9.09
+          }
+        },
+        ">=400m": {
+          "crop_anomaly": {
+            "n": 95,
+            "hits": 10,
+            "acc_pct": 10.53
+          },
+          "facility_landmark": {
+            "n": 136,
+            "hits": 100,
+            "acc_pct": 73.53
+          },
+          "long_horizon": {
+            "n": 69,
+            "hits": 22,
+            "acc_pct": 31.88
+          }
+        }
+      }
+    },
+    "unseen_layout": {
+      "n": 167,
+      "top1_hits": 35,
+      "top1_acc_pct": 20.96,
+      "top1_ci95_pct": [
+        15.47,
+        27.75
+      ],
+      "gate_passed_count": 0,
+      "tie_broken_count": 59,
+      "by_task": {
+        "anomaly_localization": {
+          "n": 13,
+          "hits": 2,
+          "acc_pct": 15.38
+        },
+        "crop_inspection": {
+          "n": 23,
+          "hits": 0,
+          "acc_pct": 0.0
+        },
+        "facility_navigation": {
+          "n": 27,
+          "hits": 6,
+          "acc_pct": 22.22
+        },
+        "landmark_navigation": {
+          "n": 24,
+          "hits": 11,
+          "acc_pct": 45.83
+        },
+        "long_horizon_navigation": {
+          "n": 80,
+          "hits": 16,
+          "acc_pct": 20.0
+        }
+      },
+      "by_route_length": {
+        "<400m": {
+          "crop_anomaly": {
+            "n": 6,
+            "hits": 1,
+            "acc_pct": 16.67
+          },
+          "facility_landmark": {
+            "n": 9,
+            "hits": 5,
+            "acc_pct": 55.56
+          },
+          "long_horizon": {
+            "n": 10,
+            "hits": 4,
+            "acc_pct": 40.0
+          }
+        },
+        ">=400m": {
+          "crop_anomaly": {
+            "n": 30,
+            "hits": 1,
+            "acc_pct": 3.33
+          },
+          "facility_landmark": {
+            "n": 42,
+            "hits": 12,
+            "acc_pct": 28.57
+          },
+          "long_horizon": {
+            "n": 70,
+            "hits": 12,
+            "acc_pct": 17.14
+          }
+        }
+      }
+    }
+  },
+  "terminal_intervention_and_counterfactual": {
+    "live_m1_plus_terminal": {
+      "override_requested_episodes": 26,
+      "override_requested_decisions": 76,
+      "suppressed_to_forward_decisions": 51,
+      "suppressed_episodes": 7,
+      "executed_stop_episodes": 25,
+      "executed_stop_decisions": 25,
+      "executed_override_candidate_identity_hits": 10,
+      "executed_override_candidate_identity_pct": 40.0,
+      "executed_override_navigation_successes": 8,
+      "executed_override_navigation_success_pct": 32.0,
+      "all_requested_successes": 8,
+      "total_live_successes": 8
+    },
+    "fixed_path_counterfactual_on_m1_onboard": {
+      "n": 465,
+      "recorded_onboard_SR_k": 0,
+      "recorded_onboard_OSR_k": 18,
+      "counterfactual_triggered_episodes": 24,
+      "counterfactual_triggered_true_target_k": 8,
+      "counterfactual_SR_k": 5,
+      "counterfactual_SR_pct": 1.08,
+      "counterfactual_SR_mcnemar_p": 0.0625,
+      "counterfactual_OSR_k": 16,
+      "counterfactual_OSR_pct": 3.44,
+      "note": "Positional counterfactual on frozen M1_test_unseen_onboard decision-start poses (ignores premature stops <12 decisions; stops at first eligible <=20m pose). Pure truncation never increases OSR (18 -> 16)."
+    }
+  },
+  "decision_level_behavior": [
+    {
+      "run": "M1_val_seen_onboard",
+      "episodes": 297,
+      "unique_decisions": 13565,
+      "atomic_step_rows": 75026,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "FORWARD": 46.46,
+        "TURN_LEFT": 28.04,
+        "TURN_RIGHT": 16.56,
+        "DESCEND": 5.82,
+        "ASCEND": 2.19,
+        "STOP": 0.91,
+        "LOOK_DOWN": 0.03
+      },
+      "atomic_action_pct": {
+        "FORWARD": 83.14,
+        "TURN_LEFT": 5.07,
+        "DESCEND": 4.67,
+        "ASCEND": 3.96,
+        "TURN_RIGHT": 2.99,
+        "STOP": 0.16,
+        "LOOK_DOWN": 0.01
+      },
+      "mean_path_m": 441.0,
+      "stopping_reasons": {
+        "max_steps": 177,
+        "policy_stop": 120
+      },
+      "collision_episodes": 2,
+      "collision_episode_pct": 0.67,
+      "collision_total_events": 2
+    },
+    {
+      "run": "M1_test_unseen_onboard",
+      "episodes": 465,
+      "unique_decisions": 23630,
+      "atomic_step_rows": 137486,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "FORWARD": 49.8,
+        "TURN_LEFT": 26.04,
+        "TURN_RIGHT": 15.09,
+        "DESCEND": 6.22,
+        "ASCEND": 1.97,
+        "STOP": 0.87,
+        "LOOK_DOWN": 0.01
+      },
+      "atomic_action_pct": {
+        "FORWARD": 84.86,
+        "DESCEND": 4.53,
+        "TURN_LEFT": 4.48,
+        "ASCEND": 3.39,
+        "TURN_RIGHT": 2.59,
+        "STOP": 0.15,
+        "LOOK_DOWN": 0.0
+      },
+      "mean_path_m": 524.0,
+      "stopping_reasons": {
+        "policy_stop": 206,
+        "max_steps": 258,
+        "boundary_stall": 1
+      },
+      "collision_episodes": 1,
+      "collision_episode_pct": 0.22,
+      "collision_total_events": 1
+    },
+    {
+      "run": "M1_plus_terminal_test465",
+      "episodes": 465,
+      "unique_decisions": 22970,
+      "atomic_step_rows": 133525,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "FORWARD": 49.93,
+        "TURN_LEFT": 26.2,
+        "TURN_RIGHT": 14.86,
+        "DESCEND": 6.07,
+        "ASCEND": 2.03,
+        "STOP": 0.87,
+        "LOOK_DOWN": 0.03
+      },
+      "atomic_action_pct": {
+        "FORWARD": 84.99,
+        "TURN_LEFT": 4.51,
+        "DESCEND": 4.31,
+        "ASCEND": 3.48,
+        "TURN_RIGHT": 2.56,
+        "STOP": 0.15,
+        "LOOK_DOWN": 0.0
+      },
+      "mean_path_m": 509.3,
+      "stopping_reasons": {
+        "max_steps": 241,
+        "policy_stop": 223,
+        "boundary_stall": 1
+      },
+      "collision_episodes": 2,
+      "collision_episode_pct": 0.43,
+      "collision_total_events": 2
+    },
+    {
+      "run": "M3_qwen25vl3b_zeroshot_test465",
+      "episodes": 465,
+      "unique_decisions": 31855,
+      "atomic_step_rows": 144948,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "FORWARD": 39.38,
+        "TURN_LEFT": 30.55,
+        "TURN_RIGHT": 17.61,
+        "DESCEND": 12.45
+      },
+      "atomic_action_pct": {
+        "FORWARD": 85.6,
+        "TURN_LEFT": 6.71,
+        "TURN_RIGHT": 3.87,
+        "DESCEND": 3.82
+      },
+      "mean_path_m": 537.6,
+      "stopping_reasons": {
+        "max_steps": 361,
+        "boundary_stall": 104
+      },
+      "collision_episodes": 2,
+      "collision_episode_pct": 0.43,
+      "collision_total_events": 2
+    },
+    {
+      "run": "M3_qwen3vl8b_zeroshot_test465",
+      "episodes": 465,
+      "unique_decisions": 24937,
+      "atomic_step_rows": 174099,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "FORWARD": 66.71,
+        "TURN_LEFT": 15.2,
+        "DESCEND": 10.27,
+        "TURN_RIGHT": 7.82
+      },
+      "atomic_action_pct": {
+        "FORWARD": 94.37,
+        "DESCEND": 2.34,
+        "TURN_LEFT": 2.18,
+        "TURN_RIGHT": 1.12
+      },
+      "mean_path_m": 710.4,
+      "stopping_reasons": {
+        "max_steps": 465
+      },
+      "collision_episodes": 6,
+      "collision_episode_pct": 1.29,
+      "collision_total_events": 6
+    },
+    {
+      "run": "M3_openfly7b_zeroshot_test465",
+      "episodes": 465,
+      "unique_decisions": 28712,
+      "atomic_step_rows": 78929,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "TURN_RIGHT": 41.92,
+        "TURN_LEFT": 28.13,
+        "FORWARD": 26.38,
+        "STOP": 3.57
+      },
+      "atomic_action_pct": {
+        "FORWARD": 47.77,
+        "TURN_RIGHT": 30.48,
+        "TURN_LEFT": 20.45,
+        "STOP": 1.3
+      },
+      "mean_path_m": 165.2,
+      "stopping_reasons": {
+        "policy_stop": 328,
+        "max_steps": 137
+      },
+      "collision_episodes": 1,
+      "collision_episode_pct": 0.22,
+      "collision_total_events": 1,
+      "openfly_exact_template_decisions": 28035,
+      "openfly_exact_template_pct": 97.64,
+      "openfly_fallback_decisions": 677,
+      "openfly_executed_stops_total": 328,
+      "openfly_executed_stops_from_fallback": 158,
+      "openfly_executed_stops_from_fallback_pct": 48.17
+    },
+    {
+      "run": "M2_mem_k0_test465",
+      "episodes": 465,
+      "unique_decisions": 13785,
+      "atomic_step_rows": 42897,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "DESCEND": 29.89,
+        "TURN_LEFT": 27.91,
+        "TURN_RIGHT": 22.83,
+        "FORWARD": 10.15,
+        "ASCEND": 6.38,
+        "STOP": 2.37,
+        "LOOK_DOWN": 0.47
+      },
+      "atomic_action_pct": {
+        "FORWARD": 32.53,
+        "DESCEND": 32.52,
+        "ASCEND": 17.73,
+        "TURN_LEFT": 8.97,
+        "TURN_RIGHT": 7.34,
+        "STOP": 0.76,
+        "LOOK_DOWN": 0.15
+      },
+      "mean_path_m": 101.4,
+      "stopping_reasons": {
+        "boundary_stall": 229,
+        "policy_stop": 207,
+        "max_steps": 29
+      },
+      "collision_episodes": 1,
+      "collision_episode_pct": 0.22,
+      "collision_total_events": 1
+    },
+    {
+      "run": "M2_mem_k2_uniform_test465",
+      "episodes": 465,
+      "unique_decisions": 23920,
+      "atomic_step_rows": 126508,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "FORWARD": 43.01,
+        "TURN_LEFT": 29.92,
+        "TURN_RIGHT": 16.34,
+        "DESCEND": 7.19,
+        "ASCEND": 2.25,
+        "STOP": 1.27,
+        "LOOK_DOWN": 0.01
+      },
+      "atomic_action_pct": {
+        "FORWARD": 80.63,
+        "DESCEND": 6.15,
+        "TURN_LEFT": 5.66,
+        "ASCEND": 4.23,
+        "TURN_RIGHT": 3.09,
+        "STOP": 0.24,
+        "LOOK_DOWN": 0.0
+      },
+      "mean_path_m": 466.0,
+      "stopping_reasons": {
+        "boundary_stall": 18,
+        "policy_stop": 224,
+        "max_steps": 223
+      },
+      "collision_episodes": 3,
+      "collision_episode_pct": 0.65,
+      "collision_total_events": 4
+    },
+    {
+      "run": "M2_inst_blank_test465",
+      "episodes": 465,
+      "unique_decisions": 40569,
+      "atomic_step_rows": 98140,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "TURN_LEFT": 41.31,
+        "TURN_RIGHT": 38.99,
+        "FORWARD": 15.14,
+        "STOP": 2.03,
+        "LOOK_DOWN": 1.57,
+        "ASCEND": 0.52,
+        "DESCEND": 0.45,
+        "": 0.0
+      },
+      "atomic_action_pct": {
+        "FORWARD": 62.21,
+        "TURN_LEFT": 17.08,
+        "TURN_RIGHT": 16.12,
+        "ASCEND": 2.15,
+        "DESCEND": 0.96,
+        "STOP": 0.84,
+        "LOOK_DOWN": 0.65,
+        "": 0.0
+      },
+      "mean_path_m": 271.4,
+      "stopping_reasons": {
+        "policy_stop": 289,
+        "max_steps": 174,
+        "boundary_stall": 1,
+        "invalid_policy_output": 1
+      },
+      "collision_episodes": 0,
+      "collision_episode_pct": 0.0,
+      "collision_total_events": 0
+    },
+    {
+      "run": "M2_inst_shuffled_test465",
+      "episodes": 465,
+      "unique_decisions": 22607,
+      "atomic_step_rows": 131697,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "FORWARD": 49.83,
+        "TURN_LEFT": 26.45,
+        "TURN_RIGHT": 14.73,
+        "DESCEND": 5.95,
+        "ASCEND": 2.05,
+        "STOP": 0.99,
+        "LOOK_DOWN": 0.01
+      },
+      "atomic_action_pct": {
+        "FORWARD": 84.82,
+        "TURN_LEFT": 4.54,
+        "DESCEND": 4.41,
+        "ASCEND": 3.52,
+        "TURN_RIGHT": 2.53,
+        "STOP": 0.17,
+        "LOOK_DOWN": 0.0
+      },
+      "mean_path_m": 501.9,
+      "stopping_reasons": {
+        "policy_stop": 220,
+        "max_steps": 240,
+        "boundary_stall": 5
+      },
+      "collision_episodes": 0,
+      "collision_episode_pct": 0.0,
+      "collision_total_events": 0
+    },
+    {
+      "run": "M4_operator_inst_test50",
+      "episodes": 50,
+      "unique_decisions": 2733,
+      "atomic_step_rows": 12233,
+      "valid_decision_pct": 100.0,
+      "decision_action_pct": {
+        "FORWARD": 36.11,
+        "TURN_LEFT": 34.76,
+        "TURN_RIGHT": 23.42,
+        "DESCEND": 3.51,
+        "ASCEND": 1.68,
+        "STOP": 0.48,
+        "LOOK_DOWN": 0.04
+      },
+      "atomic_action_pct": {
+        "FORWARD": 79.98,
+        "TURN_LEFT": 7.77,
+        "TURN_RIGHT": 5.23,
+        "ASCEND": 3.76,
+        "DESCEND": 3.15,
+        "STOP": 0.11,
+        "LOOK_DOWN": 0.01
+      },
+      "mean_path_m": 407.5,
+      "stopping_reasons": {
+        "policy_stop": 12,
+        "max_steps": 32,
+        "boundary_stall": 6
+      },
+      "collision_episodes": 0,
+      "collision_episode_pct": 0.0,
+      "collision_total_events": 0
+    }
+  ],
+  "reference_replay_ceiling": {
+    "verified_3000_max_error_m": 2.4995,
+    "verified_3000_max_error_display": "2.50 m",
+    "note": "Reconciled across all 3,000 accepted episodes (2,986 original passes + 14 repaired passes): 3,000/3,000 pass, 0 recorded collisions, max terminal error 2.4995 m (~2.50 m; the 2.36 m figure applied only to the 14 repaired trajectories)."
+  }
+}

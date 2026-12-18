@@ -1,0 +1,54 @@
+{
+  "benchmark": "AgriFlyNav",
+  "simulator": "Unreal Engine 5 + Cosys-AirSim",
+  "camera": {
+    "resolution_px": [640, 360],
+    "horizontal_fov_deg": 90.0
+  },
+  "action_space": {
+    "FORWARD": {"id": 0, "horizontal_step_m": 2.0},
+    "TURN_LEFT": {"id": 1, "yaw_delta_deg": -15.0},
+    "TURN_RIGHT": {"id": 2, "yaw_delta_deg": 15.0},
+    "ASCEND": {"id": 3, "altitude_delta_m": 1.0},
+    "DESCEND": {"id": 4, "altitude_delta_m": -1.0},
+    "LOOK_DOWN": {"id": 7, "gimbal_pitch_delta_deg": -15.0},
+    "STOP": {"id": 8, "terminates_episode": true}
+  },
+  "altitude_bounds_m": [2.0, 30.0],
+  "macro_action_cap_atomic_steps": 10,
+  "episode_budget_formula": "reference_action_count + 60",
+  "early_stop_guard": {
+    "min_decisions_before_stop": 12,
+    "suppressed_stop_action": "FORWARD"
+  },
+  "agrifly_agent_training": {
+    "backbone": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "adapter": "QLoRA (4-bit NF4)",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 2e-5,
+    "selected_epoch": 2,
+    "checkpoint_selection_split": "val_seen",
+    "decoding": "greedy",
+    "visual_memory_capacity_K": 2,
+    "visual_memory_update": "event_driven: (keyframe_valid AND store_keyframe) OR (requested_action != prev_executed_action)",
+    "training_hardware": "Single 24 GB NVIDIA RTX 4090 GPU (~18 h)"
+  },
+  "evaluation_metrics": {
+    "primary_success_radius_m": 20.0,
+    "navigation_distance_space": "2D horizontal XY",
+    "trajectory_dtw_distance_space": "3D XYZ (orientation excluded)",
+    "threshold_sensitivity_radii_m": [3.0, 5.0, 10.0, 20.0, 30.0, 50.0],
+    "visibility_min_pixels": 1,
+    "visibility_sensitivity_area_pct": [0.1, 0.5, 1.0, 2.0],
+    "centering_formula": "Normalized [0,1]x[0,1] bbox center distance from (0.5, 0.5) divided by sqrt(0.5^2 + 0.5^2)",
+    "centering_max_normalized_offset": 0.20,
+    "centering_sensitivity_offsets": [0.10, 0.15, 0.20, 0.25, 0.30, 0.50],
+    "collision_reporting": "Episode-level simulated contact rate under deterministic kinematic pose stepping"
+  },
+  "tracks": {
+    "Onboard-only": "Language instruction + current RGB + low-level flight state (altitude, heading, gimbal) + previous action + optional visual memory",
+    "+Terminal": "Onboard-only + privileged scene inventory and simulator-provided UAV pose for endpoint grounding and STOP override (nearest-start tie-breaking; top-1 candidate kept active uniformly across low-margin cases)"
+  }
+}

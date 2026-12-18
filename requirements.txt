@@ -1,0 +1,3 @@
+# Minimal dependencies for metric verification and statistical scripts
+# (Standard library suffices for verify_sample_episodes.py and verify_audit_stats.py)
+numpy>=1.24.0

@@ -1,0 +1,233 @@
+{
+  "total_rows": 50,
+  "criteria": {
+    "executable": {
+      "n": 50,
+      "agreement_pct": 94.0,
+      "kappa": 0.0,
+      "gwet_ac1": 0.9363,
+      "rate_a_pct": 94.0,
+      "rate_b_pct": 100.0,
+      "both_yes_pct": 94.0
+    },
+    "target_identifiable": {
+      "n": 50,
+      "agreement_pct": 66.0,
+      "kappa": 0.1843,
+      "gwet_ac1": 0.422,
+      "rate_a_pct": 66.0,
+      "rate_b_pct": 76.0,
+      "both_yes_pct": 54.0
+    },
+    "unambiguous": {
+      "n": 50,
+      "agreement_pct": 38.0,
+      "kappa": 0.042,
+      "gwet_ac1": -0.1376,
+      "rate_a_pct": 34.0,
+      "rate_b_pct": 96.0,
+      "both_yes_pct": 34.0
+    },
+    "endpoint_clear": {
+      "n": 50,
+      "agreement_pct": 66.0,
+      "kappa": 0.07,
+      "gwet_ac1": 0.5088,
+      "rate_a_pct": 64.0,
+      "rate_b_pct": 98.0,
+      "both_yes_pct": 64.0
+    }
+  },
+  "by_task": {
+    "anomaly_localization": {
+      "executable": {
+        "n": 10,
+        "agreement_pct": 90.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.8895,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 90.0
+      },
+      "target_identifiable": {
+        "n": 10,
+        "agreement_pct": 40.0,
+        "kappa": -0.2,
+        "gwet_ac1": -0.0345,
+        "rate_a_pct": 50.0,
+        "rate_b_pct": 90.0,
+        "both_yes_pct": 40.0
+      },
+      "unambiguous": {
+        "n": 10,
+        "agreement_pct": 10.0,
+        "kappa": 0.0,
+        "gwet_ac1": -0.7822,
+        "rate_a_pct": 10.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 10.0
+      },
+      "endpoint_clear": {
+        "n": 10,
+        "agreement_pct": 80.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.7561,
+        "rate_a_pct": 80.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 80.0
+      }
+    },
+    "crop_inspection": {
+      "executable": {
+        "n": 10,
+        "agreement_pct": 90.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.8895,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 90.0
+      },
+      "target_identifiable": {
+        "n": 10,
+        "agreement_pct": 50.0,
+        "kappa": 0.0741,
+        "gwet_ac1": 0.0099,
+        "rate_a_pct": 40.0,
+        "rate_b_pct": 70.0,
+        "both_yes_pct": 30.0
+      },
+      "unambiguous": {
+        "n": 10,
+        "agreement_pct": 20.0,
+        "kappa": 0.0,
+        "gwet_ac1": -0.5385,
+        "rate_a_pct": 0.0,
+        "rate_b_pct": 80.0,
+        "both_yes_pct": 0.0
+      },
+      "endpoint_clear": {
+        "n": 10,
+        "agreement_pct": 10.0,
+        "kappa": 0.0,
+        "gwet_ac1": -0.7822,
+        "rate_a_pct": 0.0,
+        "rate_b_pct": 90.0,
+        "both_yes_pct": 0.0
+      }
+    },
+    "facility_navigation": {
+      "executable": {
+        "n": 10,
+        "agreement_pct": 100.0,
+        "kappa": null,
+        "gwet_ac1": 1.0,
+        "rate_a_pct": 100.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 100.0
+      },
+      "target_identifiable": {
+        "n": 10,
+        "agreement_pct": 60.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.4118,
+        "rate_a_pct": 100.0,
+        "rate_b_pct": 60.0,
+        "both_yes_pct": 60.0
+      },
+      "unambiguous": {
+        "n": 10,
+        "agreement_pct": 70.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.5973,
+        "rate_a_pct": 70.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 70.0
+      },
+      "endpoint_clear": {
+        "n": 10,
+        "agreement_pct": 100.0,
+        "kappa": null,
+        "gwet_ac1": 1.0,
+        "rate_a_pct": 100.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 100.0
+      }
+    },
+    "landmark_navigation": {
+      "executable": {
+        "n": 10,
+        "agreement_pct": 100.0,
+        "kappa": null,
+        "gwet_ac1": 1.0,
+        "rate_a_pct": 100.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 100.0
+      },
+      "target_identifiable": {
+        "n": 10,
+        "agreement_pct": 90.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.8895,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 90.0
+      },
+      "unambiguous": {
+        "n": 10,
+        "agreement_pct": 70.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.5973,
+        "rate_a_pct": 70.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 70.0
+      },
+      "endpoint_clear": {
+        "n": 10,
+        "agreement_pct": 90.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.8895,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 90.0
+      }
+    },
+    "long_horizon_navigation": {
+      "executable": {
+        "n": 10,
+        "agreement_pct": 90.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.8895,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 90.0
+      },
+      "target_identifiable": {
+        "n": 10,
+        "agreement_pct": 90.0,
+        "kappa": 0.8,
+        "gwet_ac1": 0.802,
+        "rate_a_pct": 50.0,
+        "rate_b_pct": 60.0,
+        "both_yes_pct": 50.0
+      },
+      "unambiguous": {
+        "n": 10,
+        "agreement_pct": 20.0,
+        "kappa": 0.0,
+        "gwet_ac1": -0.5385,
+        "rate_a_pct": 20.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 20.0
+      },
+      "endpoint_clear": {
+        "n": 10,
+        "agreement_pct": 50.0,
+        "kappa": 0.0,
+        "gwet_ac1": 0.2,
+        "rate_a_pct": 50.0,
+        "rate_b_pct": 100.0,
+        "both_yes_pct": 50.0
+      }
+    }
+  }
+}
