@@ -37,17 +37,24 @@ python3 evaluation/reproduce_paper_tables.py # Cross-check main paper tables and
 | `val_unseen` | 465 | 12,041 | 11 | Unseen-scene analysis |
 | `test_unseen` | 465 | 12,050 | 11 | Primary held-out evaluation |
 | `unseen_crop` | 469 | 12,135 | 11 | Crop-variation evaluation |
-| `unseen_layout` | 167 | 5,271 | 1 | Large-field stress test |
+| `unseen_layout` | 167 | 5,271 | 1 | Single-scene exploratory layout |
 | **Total** | **3,000** | **76,915** | **72 unique** | |
 
 ## Evaluation Tracks
 
 - **`Onboard-only`**: Language instruction, current onboard RGB (`640 × 360`), low-level flight state, previous action, and optional visual memory (`K = 2`).
-- **`+Terminal`**: Adds scene inventory and simulator UAV pose strictly for endpoint grounding and `STOP` triggering within `20 m` (with a 12-decision early-stop guard).
+- **`+Terminal`**: Adds structured scene inventory and simulator UAV pose strictly for endpoint grounding and `STOP` triggering within `20 m` of the selected candidate's derived goal position (with a 12-decision early-stop guard).
 
-## Full Asset Release
+## Release Scope (Review Stage vs. Post-Acceptance)
 
-Large simulation assets, the full dataset, and model checkpoints will be linked here upon manuscript acceptance.
+| Resource | Status | Location |
+| :--- | :--- | :--- |
+| Protocol specs, QLoRA configs, split manifest, and episode/segmentation schemas | **Public now** | `configs/`, `data_samples/` |
+| Core Python package (`actions`, `agent_core` incl. candidate scoring, `metrics` incl. centered bootstrap) + unit tests | **Public now** | `agriflynav/`, `tests/` |
+| 10 representative multi-task `test_unseen` episode samples | **Public now** | `data_samples/` |
+| 50-episode dual-rater audit rubric, Rater A/B sheets, agreement JSON, and operator-written instructions | **Public now** | `audit/` |
+| Full closed-loop result summaries, threshold grids, counterfactuals, and table-verification scripts | **Public now** | `results_summary/`, `evaluation/` |
+| Large UE5 simulation assets, full 3,000-episode multimodal dataset, and trained model checkpoints | **Upon acceptance** | Linked from this repository |
 
 ## License
 

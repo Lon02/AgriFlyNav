@@ -11,6 +11,7 @@ from .agent_core import (
     AGRIFLY_AGENT_MODEL_ID,
     AgentDecision,
     EndpointCandidate,
+    SceneInventoryItem,
     VisualMemoryBuffer,
     apply_early_stop_guard,
     apply_terminal_stop_override,
@@ -18,6 +19,7 @@ from .agent_core import (
     navigation_prompt,
     parse_action_response,
     parse_keyframe_response,
+    score_endpoint_candidates,
     select_terminal_candidate,
 )
 from .metrics import (
@@ -43,6 +45,7 @@ __all__ = [
     "ActionConfig",
     "AgentDecision",
     "EndpointCandidate",
+    "SceneInventoryItem",
     "VisualMemoryBuffer",
     "apply_early_stop_guard",
     "apply_terminal_stop_override",
@@ -62,6 +65,7 @@ __all__ = [
     "parse_action_response",
     "parse_keyframe_response",
     "path_length_3d",
+    "score_endpoint_candidates",
     "select_terminal_candidate",
     "wilson_ci_95",
 ]

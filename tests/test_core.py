@@ -15,12 +15,14 @@ from agriflynav.actions import (
 )
 from agriflynav.agent_core import (
     EndpointCandidate,
+    SceneInventoryItem,
     VisualMemoryBuffer,
     apply_early_stop_guard,
     apply_terminal_stop_override,
     format_agent_target,
     navigation_prompt,
     parse_agent_decision,
+    score_endpoint_candidates,
     select_terminal_candidate,
 )
 from agriflynav.metrics import (
@@ -118,6 +120,22 @@ class TestAgentCore(unittest.TestCase):
         self.assertFalse(suppressed2)
         self.assertEqual(allowed, Action.STOP)
 
+        # Rule-based candidate scoring (Section 4.3) prefers matching final clause & direction
+        inv = [
+            SceneInventoryItem("L01", "facility", "northern grain silo", ("grain silo", "northern grain silo"), (0.0, 120.0)),
+            SceneInventoryItem("L02", "facility", "southern pump station", ("pump station", "southern pump station"), (0.0, -120.0)),
+        ]
+        scored = score_endpoint_candidates(
+            "Fly above the crop rows; finally, head straight toward the northern grain silo and stop.",
+            inv,
+            start_xy=(0.0, 0.0),
+            target_kind_hints={"facility"},
+        )
+        top, margin2 = select_terminal_candidate(scored, start_xy=(0.0, 0.0))
+        assert top is not None
+        self.assertEqual(top.entity_id, "L01")
+        self.assertGreater(margin2, 1.0)
+
 
 class TestMetrics(unittest.TestCase):
     def test_normalized_centering_exact_640x360(self) -> None:
@@ -179,9 +197,11 @@ class TestMetrics(unittest.TestCase):
         self.assertAlmostEqual(ac1, 0.936, delta=0.002)
         self.assertAlmostEqual(cohen_kappa([1] * 47 + [0] * 3, [1] * 50), 0.0, places=6)
 
-        boot = paired_bootstrap_diff_ci([10.0, 12.0, 14.0, 11.0], [20.0, 22.0, 24.0, 21.0], n_resamples=2000, seed=7)
+        boot = paired_bootstrap_diff_ci([10.0, 12.0, 14.0, 11.0], [20.0, 22.0, 24.0, 21.0], n_resamples=10000, seed=20261217)
         self.assertAlmostEqual(boot["mean_diff"], -10.0, places=6)
         self.assertLess(boot["ci95_hi"], 0.0)
+        # Centered null bootstrap minimum p-value matches 1 / (10000 + 1) ~= 0.0001
+        self.assertAlmostEqual(boot["p_value"], 1.0 / 10001.0, places=8)
 
 
 if __name__ == "__main__":

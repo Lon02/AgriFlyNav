@@ -230,6 +230,121 @@ class VisualMemoryBuffer(Generic[T]):
 
 
 @dataclass(frozen=True)
+class SceneInventoryItem:
+    """Structured scene inventory element scored by the +Terminal module (Section 4.3)."""
+
+    entity_id: str
+    kind: str
+    description: str
+    aliases: tuple[str, ...]
+    xy: tuple[float, float]
+
+
+_CARDINAL_VECTORS: dict[str, tuple[float, float]] = {
+    "northeast": (math.sqrt(0.5), math.sqrt(0.5)),
+    "northeastern": (math.sqrt(0.5), math.sqrt(0.5)),
+    "northwest": (-math.sqrt(0.5), math.sqrt(0.5)),
+    "northwestern": (-math.sqrt(0.5), math.sqrt(0.5)),
+    "southeast": (math.sqrt(0.5), -math.sqrt(0.5)),
+    "southeastern": (math.sqrt(0.5), -math.sqrt(0.5)),
+    "southwest": (-math.sqrt(0.5), -math.sqrt(0.5)),
+    "southwestern": (-math.sqrt(0.5), -math.sqrt(0.5)),
+    "north": (0.0, 1.0),
+    "northern": (0.0, 1.0),
+    "south": (0.0, -1.0),
+    "southern": (0.0, -1.0),
+    "east": (1.0, 0.0),
+    "eastern": (1.0, 0.0),
+    "west": (-1.0, 0.0),
+    "western": (-1.0, 0.0),
+}
+
+
+def _tokenize(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def score_endpoint_candidates(
+    instruction: str,
+    inventory: Sequence[SceneInventoryItem],
+    *,
+    start_xy: tuple[float, float] | None = None,
+    target_kind_hints: set[str] | None = None,
+) -> list[EndpointCandidate]:
+    """Reference rule-based candidate scoring matching Section 4.3.
+
+    Combines weighted lexical overlap (0.15 full instruction + 0.85 final clause),
+    alias match bonuses (+2.5 in final clause or +0.5 elsewhere), target-type hints
+    (+4.0 / -4.0), cardinal-direction alignment from start_xy (+1.5 * max(0, cos)),
+    and proximity to up to three mentioned route anchors (+4.0 / (1 + d / 80 m)).
+    """
+    lower = instruction.lower()
+    clauses = [c.strip() for c in re.split(r"[;.]|\bfinally\b", lower) if c.strip()]
+    final_clause = clauses[-1] if clauses else lower
+    full_tokens = _tokenize(lower)
+    final_tokens = _tokenize(final_clause)
+
+    direction_vec: tuple[float, float] | None = None
+    for word, vec in _CARDINAL_VECTORS.items():
+        if re.search(rf"\b{word}\b", final_clause):
+            direction_vec = vec
+            break
+
+    hints = set(target_kind_hints) if target_kind_hints else set()
+    anchor_hits: list[tuple[int, int]] = []
+    for idx, item in enumerate(inventory):
+        for alias in item.aliases:
+            pos = lower.rfind(alias.lower())
+            if pos >= 0 and (not hints or item.kind not in hints):
+                anchor_hits.append((pos, idx))
+    anchor_hits.sort()
+    anchor_indices = [idx for _, idx in anchor_hits[-3:]]
+
+    scored: list[EndpointCandidate] = []
+    for item in inventory:
+        cand_tokens = _tokenize(item.description)
+        denom = max(len(cand_tokens), 1)
+        score = (
+            0.15 * len(full_tokens & cand_tokens) / denom
+            + 0.85 * len(final_tokens & cand_tokens) / denom
+        )
+        final_hits = [
+            (final_clause.rfind(a.lower()), len(a))
+            for a in item.aliases
+            if a.lower() in final_clause
+        ]
+        full_hits = [
+            (lower.rfind(a.lower()), len(a))
+            for a in item.aliases
+            if a.lower() in lower
+        ]
+        if final_hits:
+            pos, alen = max(final_hits)
+            score += 2.5 + pos / max(len(final_clause), 1) + alen / 80.0
+        elif full_hits:
+            pos, alen = max(full_hits)
+            score += 0.5 + pos / max(len(lower), 1) + alen / 160.0
+        if hints:
+            score += 4.0 if item.kind in hints else -4.0
+        if start_xy is not None and direction_vec is not None and (not hints or item.kind in hints):
+            vx = item.xy[0] - start_xy[0]
+            vy = item.xy[1] - start_xy[1]
+            norm = math.hypot(vx, vy)
+            if norm > 1e-6:
+                align = (vx / norm) * direction_vec[0] + (vy / norm) * direction_vec[1]
+                score += 1.5 * max(0.0, align)
+        for a_idx in anchor_indices:
+            if not hints or item.kind in hints:
+                dist = math.hypot(
+                    item.xy[0] - inventory[a_idx].xy[0],
+                    item.xy[1] - inventory[a_idx].xy[1],
+                )
+                score += 4.0 / (1.0 + dist / 80.0)
+        scored.append(EndpointCandidate(entity_id=item.entity_id, xy=item.xy, score=score))
+    return scored
+
+
+@dataclass(frozen=True)
 class EndpointCandidate:
     """Candidate scene entity evaluated by the privileged +Terminal module."""
 

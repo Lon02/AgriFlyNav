@@ -95,11 +95,19 @@ def main() -> None:
     print(f"  Controlled <400m routes (Facility/Land vs Crop/An): {eg_tu['by_route_length']['<400m']['facility_landmark']['acc_pct']:.1f}% vs {eg_tu['by_route_length']['<400m']['crop_anomaly']['acc_pct']:.1f}%")
     print(f"  Executed override candidate identity accuracy     : {live['executed_override_candidate_identity_hits']}/{live['executed_stop_episodes']} ({live['executed_override_candidate_identity_pct']:.1f}%)")
     print(f"  Executed override navigation success (<= 20 m)    : {live['executed_override_navigation_successes']}/{live['executed_stop_episodes']} ({live['executed_override_navigation_success_pct']:.1f}%)")
-    print(f"  Fixed-path counterfactual (frozen Onboard poses)  : SR {fixed['counterfactual_SR_k']}/{fixed['n']} ({fixed['counterfactual_SR_pct']:.2f}%), OSR {fixed['counterfactual_OSR_k']}/{fixed['n']} ({fixed['counterfactual_OSR_pct']:.2f}% <= 3.87%)")
+    xt = live["executed_override_2x2_crosstab"]
+    print(f"  Executed override 2x2 (id_hit, success)           : (T,T)={xt['id_hit_and_nav_success']}, (T,F)={xt['id_hit_and_nav_fail']}, (F,F)={xt['id_wrong_and_nav_fail']}, (F,T)={xt['id_wrong_and_nav_success']}")
+    print(f"  3090 +Terminal 8 successes by task                : {live['successes_by_task']}")
+    print(f"  Fixed-path counterfactual (frozen Onboard poses)  : SR {fixed['counterfactual_SR_k']}/{fixed['n']} ({fixed['counterfactual_SR_pct']:.2f}%, p={fixed['counterfactual_SR_mcnemar_p']:.4f}), OSR {fixed['counterfactual_OSR_k']}/{fixed['n']} ({fixed['counterfactual_OSR_pct']:.2f}% <= 3.87%)")
+
+    ray = audited["qwen3_initial_heading_ray_audit"]
+    print(f"  Qwen3 OSR on initial-heading rays (<=20 m)        : {ray['qwen3_osr_on_ray']}/{ray['qwen3_osr_total']} ({ray['qwen3_osr_on_ray_pct']:.1f}%; {ray['qwen3_osr_rate_on_ray_pct']:.1f}% on-ray vs {ray['qwen3_osr_rate_off_ray_pct']:.1f}% off-ray)")
 
     assert eg_tu["top1_hits"] == 193 and abs(eg_tu["top1_acc_pct"] - 41.51) < 0.02
     assert live["executed_override_candidate_identity_hits"] == 10 and live["executed_stop_episodes"] == 25
+    assert xt["id_hit_and_nav_success"] == 8 and xt["id_wrong_and_nav_fail"] == 15 and xt["id_hit_and_nav_fail"] == 2
     assert fixed["counterfactual_SR_k"] == 5 and fixed["counterfactual_OSR_k"] == 16
+    assert ray["qwen3_osr_on_ray"] == 56 and ray["qwen3_osr_total"] == 58
 
     # --- 72-scene agronomic diagnostics ---
     d72 = agronomic["scene_distractor_density"]["overall_72_scenes"]

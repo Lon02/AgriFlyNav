@@ -384,7 +384,34 @@
       "executed_override_navigation_successes": 8,
       "executed_override_navigation_success_pct": 32.0,
       "all_requested_successes": 8,
-      "total_live_successes": 8
+      "total_live_successes": 8,
+      "executed_override_2x2_crosstab": {
+        "id_hit_and_nav_success": 8,
+        "id_hit_and_nav_fail": 2,
+        "id_wrong_and_nav_fail": 15,
+        "id_wrong_and_nav_success": 0,
+        "id_hit_fail_details": [
+          {
+            "episode_id": "test_unseen_agri_final_000113",
+            "task_type": "facility_navigation",
+            "NE_m": 21.37,
+            "dist_pred_to_ref_goal_m": 13.85
+          },
+          {
+            "episode_id": "test_unseen_agri_final_000324",
+            "task_type": "long_horizon_navigation",
+            "NE_m": 42.19,
+            "dist_pred_to_ref_goal_m": 33.71
+          }
+        ]
+      },
+      "successes_by_task": {
+        "facility_navigation": 4,
+        "landmark_navigation": 3,
+        "crop_inspection": 1,
+        "anomaly_localization": 0,
+        "long_horizon_navigation": 0
+      }
     },
     "fixed_path_counterfactual_on_m1_onboard": {
       "n": 465,
@@ -766,5 +793,16 @@
     "verified_3000_max_error_m": 2.4995,
     "verified_3000_max_error_display": "2.50 m",
     "note": "Reconciled across all 3,000 accepted episodes (2,986 original passes + 14 repaired passes): 3,000/3,000 pass, 0 recorded collisions, max terminal error 2.4995 m (~2.50 m; the 2.36 m figure applied only to the 14 repaired trajectories)."
+  },
+  "qwen3_initial_heading_ray_audit": {
+    "split": "test_unseen",
+    "n_episodes": 465,
+    "initial_heading_ray_within_20m_count": 184,
+    "initial_heading_ray_within_20m_pct": 39.57,
+    "qwen3_osr_total": 58,
+    "qwen3_osr_on_ray": 56,
+    "qwen3_osr_on_ray_pct": 96.55,
+    "qwen3_osr_rate_on_ray_pct": 30.43,
+    "qwen3_osr_rate_off_ray_pct": 0.71
   }
 }

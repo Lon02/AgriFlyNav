@@ -238,29 +238,41 @@ def paired_bootstrap_diff_ci(
     values_b: Sequence[float],
     *,
     n_resamples: int = 10000,
-    seed: int = 42,
+    seed: int = 20261217,
 ) -> dict[str, float]:
-    """Paired bootstrap mean difference (A - B), 95% CI, and two-sided p-value."""
+    """Paired bootstrap mean difference (A - B), 95% CI, and centered two-sided p-value.
+
+    Matches the manuscript statistical pipeline (`n_resamples=10000`, centered null
+    `|mean(centered*)| >= |mean(diffs)|` with `(k + 1) / (n_resamples + 1)`
+    Monte Carlo smoothing, giving minimum p = 1 / 10001 ~= 0.0001).
+    """
     if len(values_a) != len(values_b) or not values_a:
         raise ValueError("values_a and values_b must be non-empty and equal length.")
     diffs = [float(a) - float(b) for a, b in zip(values_a, values_b)]
     n = len(diffs)
     observed = sum(diffs) / n
+    centered = [d - observed for d in diffs]
+    abs_obs = abs(observed)
     rng = random.Random(seed)
-    means: list[float] = []
+    raw_means: list[float] = []
+    extreme = 0
     for _ in range(n_resamples):
-        total = 0.0
+        raw_sum = 0.0
+        cent_sum = 0.0
         for _ in range(n):
-            total += diffs[rng.randrange(n)]
-        means.append(total / n)
-    means.sort()
-    ci_lo = means[int(0.025 * (n_resamples - 1))]
-    ci_hi = means[int(0.975 * (n_resamples - 1))]
-    p_ge = (sum(1 for m in means if m >= 0.0) + 1) / (n_resamples + 1)
-    p_le = (sum(1 for m in means if m <= 0.0) + 1) / (n_resamples + 1)
+            idx = rng.randrange(n)
+            raw_sum += diffs[idx]
+            cent_sum += centered[idx]
+        raw_means.append(raw_sum / n)
+        if abs(cent_sum / n) >= abs_obs:
+            extreme += 1
+    raw_means.sort()
+    ci_lo = raw_means[int(0.025 * (n_resamples - 1))]
+    ci_hi = raw_means[int(0.975 * (n_resamples - 1))]
+    p_value = 1.0 if abs_obs < 1e-15 else (extreme + 1) / (n_resamples + 1)
     return {
         "mean_diff": observed,
         "ci95_lo": ci_lo,
         "ci95_hi": ci_hi,
-        "p_value": min(1.0, 2.0 * min(p_ge, p_le)),
+        "p_value": p_value,
     }
