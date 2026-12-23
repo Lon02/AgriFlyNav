@@ -1,7 +1,4 @@
-# AgriFlyNav
-
-Official repository for **AgriFlyNav: A vision-and-language navigation benchmark for agricultural UAVs**.
-
+#  AgriFlyNav: A vision-and-language navigation benchmark for agricultural UAVs.
 ## Contents
 
 - `agriflynav/` — 7-action interface, prompt/parser, `K=2` visual memory, terminal-stopping rules, and evaluation metrics.
