@@ -37,7 +37,7 @@ python3 evaluation/reproduce_paper_tables.py # Cross-check main paper tables and
 | `val_unseen` | 465 | 12,041 | 11 | Unseen-scene analysis |
 | `test_unseen` | 465 | 12,050 | 11 | Primary held-out evaluation |
 | `unseen_crop` | 469 | 12,135 | 11 | Crop-variation evaluation |
-| `unseen_layout` | 167 | 5,271 | 1 | Single-scene exploratory layout |
+| `unseen_layout` | 167 | 5,271 | 1 | Single-scene exploratory evaluation |
 | **Total** | **3,000** | **76,915** | **72 unique** | |
 
 ## Evaluation Tracks

@@ -111,7 +111,7 @@ def main() -> None:
 
     # --- 72-scene agronomic diagnostics ---
     d72 = agronomic["scene_distractor_density"]["overall_72_scenes"]
-    print("\n=== 72-Scene Agronomic Entity Multiplicity (Section 5.5) ===")
+    print("\n=== 72-Scene Agronomic Entity Multiplicity (Section 5.6) ===")
     print(
         f"  Scenes={d72['scenes']}, mean same-crop plots={d72['mean_same_crop_plots']:.2f}, "
         f"mean anomalies={d72['mean_anomalies']:.2f}, mean same-type landmarks/facilities={d72['mean_same_type_landmarks']:.2f}"

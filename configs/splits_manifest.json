@@ -22,6 +22,6 @@
     {"name": "val_unseen", "episodes": 465, "keyframes": 12041, "scenes": 11, "role": "Unseen-scene analysis"},
     {"name": "test_unseen", "episodes": 465, "keyframes": 12050, "scenes": 11, "role": "Primary held-out scene evaluation"},
     {"name": "unseen_crop", "episodes": 469, "keyframes": 12135, "scenes": 11, "role": "Crop-variation generalization"},
-    {"name": "unseen_layout", "episodes": 167, "keyframes": 5271, "scenes": 1, "role": "Layout-specific stress test (single large-field scene)"}
+    {"name": "unseen_layout", "episodes": 167, "keyframes": 5271, "scenes": 1, "role": "Single-scene exploratory evaluation (single large-field scene)"}
   ]
 }
