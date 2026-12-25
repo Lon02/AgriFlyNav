@@ -16,16 +16,17 @@ RES = ROOT / "results_summary"
 
 
 def main() -> None:
-    master = json.loads((RES / "master_closed_loop_summary.json").read_text(encoding="utf-8"))
-    stats = json.loads((RES / "threshold_and_split_stats.json").read_text(encoding="utf-8"))
-    audited = json.loads((RES / "audited_diagnostics.json").read_text(encoding="utf-8"))
+    master = json.loads((RES / "unified_nf4_master_stats.json").read_text(encoding="utf-8"))
     agronomic = json.loads((RES / "agronomic_diagnostics.json").read_text(encoding="utf-8"))
 
-    runs = {r["run"]: r for r in master["runs"]}
-    behavior = {r["run"]: r for r in audited["decision_level_behavior"]}
+    runs = master["summaries"]
+    paired = master["paired_tests"]
+    term_audit = master["terminal_audit"]
+    grounding = master["deployed_grounding"]
+    tasks = master["task_tables"]
 
     # --- Table 6: Unified held-out test_unseen comparison (N = 465) ---
-    print("=== Table 6: Held-out test_unseen (N = 465, Linux UE5 + RTX 3090 bfloat16) ===")
+    print("=== Table 6: Held-out test_unseen (N = 465, unified RTX 3090 UE5-AirSim) ===")
     t6_order = [
         ("Qwen2.5-VL-3B (ZS)", "M3_qwen25vl3b_zeroshot_test465"),
         ("Qwen3-VL-8B (ZS)", "M3_qwen3vl8b_zeroshot_test465"),
@@ -36,78 +37,88 @@ def main() -> None:
     print(f"{'Method':<30} {'NE(m)':>7} {'SR(%)':>7} {'OSR(%)':>7} {'nDTW':>6} {'Vis':>6} {'V&C':>5} {'SR^Vis':>7} {'Coll':>6} {'Lat':>6}")
     for label, key in t6_order:
         r = runs[key]
-        b = behavior[key]
         print(
             f"{label:<30} {r['NE_m']:7.2f} {r['SR_pct']:7.2f} {r['OSR_pct']:7.2f} "
-            f"{r['nDTW_pct']:6.2f} {r['Visible_pct']:6.2f} {r['VC20_pct']:5.2f} "
-            f"{r['SR_and_Vis_pct']:7.2f} {b['collision_episode_pct']:6.2f} {r['latency_ms']:6.0f}"
+            f"{r['nDTW_pct']:6.2f} {r['Vis_pct']:6.2f} {r['VC20_pct']:5.2f} "
+            f"{r['SR_and_Vis_pct']:7.2f} {r['Coll_pct']:6.2f} {r['Lat_ms']:6.0f}"
         )
 
     # Assert exact headline values reported in Abstract & Table 6
     t_term = runs["M1_plus_terminal_test465"]
     lo, hi = wilson_ci_95(t_term["SR_k"], t_term["n"])
-    assert t_term["SR_k"] == 8 and abs(t_term["SR_pct"] - 1.72) < 0.01
-    assert abs(t_term["Visible_pct"] - 5.16) < 0.01 and abs(t_term["VC20_pct"] - 0.22) < 0.01
-    assert abs(lo - 0.87) < 0.02 and abs(hi - 3.36) < 0.02
-    assert abs(exact_mcnemar_p(8, 0) - 0.0078125) < 1e-6
+    assert t_term["SR_k"] == 15 and abs(t_term["SR_pct"] - 3.23) < 0.01
+    assert abs(t_term["Vis_pct"] - 9.46) < 0.01 and abs(t_term["VC20_pct"] - 0.22) < 0.01
+    assert abs(t_term["SR_and_Vis_pct"] - 1.72) < 0.01
+    assert abs(lo - 1.96) < 0.02 and abs(hi - 5.25) < 0.02
+    assert abs(exact_mcnemar_p(15, 1) - 0.0005188) < 1e-5
+
+    # --- Table 7: Seen validation Onboard-only vs +Terminal (N = 297) ---
+    print("\n=== Table 7: Seen validation (val_seen, N = 297) ===")
+    for label, key in [("Onboard-only", "M1_val_seen_onboard"), ("+Terminal", "M1_val_seen_plus_terminal")]:
+        r = runs[key]
+        print(
+            f"  {label:<15}: NE={r['NE_m']:6.2f}m SR={r['SR_pct']:5.2f}% OSR={r['OSR_pct']:5.2f}% "
+            f"nDTW={r['nDTW_pct']:5.2f}% Vis={r['Vis_pct']:5.2f}% V&C={r['VC20_pct']:4.2f}% Mask={r['Mask_overall_pct']:.3f}%"
+        )
 
     # --- Table 8: Visual memory & instruction ablations (test_unseen) ---
     print("\n=== Table 8: Visual Memory & Instruction Ablations (Onboard-only, test_unseen) ===")
     t8_order = [
-        ("Full Onboard-only (K=2)", "M1_test_unseen_onboard"),
+        ("Learned K=2 (default)", "M1_test_unseen_onboard"),
         ("No visual memory (K=0)", "M2_mem_k0_test465"),
         ("Uniform memory (K=2, stride 3)", "M2_mem_k2_uniform_test465"),
         ("Blank instruction", "M2_inst_blank_test465"),
         ("Shuffled instruction", "M2_inst_shuffled_test465"),
+        ("Original instructions (N=50)", "M1_test_unseen_onboard_50slice"),
         ("Operator instructions (N=50)", "M4_operator_inst_test50"),
     ]
-    print(f"{'Condition':<32} {'N':>4} {'NE(m)':>7} {'SR(%)':>7} {'OSR(%)':>7} {'nDTW':>6} {'Vis':>6} {'V&C':>5} {'Coll':>6}")
+    print(f"{'Condition':<32} {'N':>4} {'NE(m)':>7} {'SR(%)':>7} {'OSR(%)':>7} {'nDTW':>6} {'Vis':>6} {'Coll':>6}")
     for label, key in t8_order:
         r = runs[key]
-        b = behavior[key]
         print(
             f"{label:<32} {r['n']:4d} {r['NE_m']:7.2f} {r['SR_pct']:7.2f} {r['OSR_pct']:7.2f} "
-            f"{r['nDTW_pct']:6.2f} {r['Visible_pct']:6.2f} {r['VC20_pct']:5.2f} {b['collision_episode_pct']:6.2f}"
+            f"{r['nDTW_pct']:6.2f} {r['Vis_pct']:6.2f} {r['Coll_pct']:6.2f}"
         )
 
-    # --- Table 9 & Threshold Sensitivity (Table R1) ---
+    # --- Table 9 & Multi-Threshold Sensitivity (+Terminal, 5 splits) ---
     print("\n=== Table 9 & Multi-Threshold Sensitivity (+Terminal, 5 splits) ===")
-    print(f"{'Split':<15} {'N':>4} {'NE(m)':>7} {'SR@10m':>7} {'SR@20m':>7} {'SR@30m':>7} {'Vis>0':>7} {'Vis>=2%':>8} {'V&C':>6} {'SR^Vis':>7}")
-    for split in ("val_seen", "val_unseen", "test_unseen", "unseen_crop", "unseen_layout"):
-        s = stats["agrifly_agent"][split]
-        rs = s["radius_sensitivity"]
-        tv = s["terminal_view"]
-        js = s["joint_success"]
+    print(f"{'Split':<15} {'N':>4} {'NE(m)':>7} {'SR@10m':>7} {'SR@20m':>7} {'SR@50m':>7} {'Vis>0':>7} {'Vis>=2%':>8} {'V&C':>6} {'SR^Vis':>7}")
+    for split, rk in [
+        ("val_seen", "M1_val_seen_plus_terminal"),
+        ("val_unseen", "M1_val_unseen_plus_terminal"),
+        ("test_unseen", "M1_plus_terminal_test465"),
+        ("unseen_crop", "M1_unseen_crop_plus_terminal"),
+        ("unseen_layout", "M1_unseen_layout_plus_terminal"),
+    ]:
+        r = runs[rk]
+        rs = r["Radius_sensitivity"]
+        va = r["Vis_area_sensitivity"]
         print(
-            f"{split:<15} {s['n']:4d} {s['NE_m']['mean']:7.2f} "
-            f"{rs['10m']['SR']['pct']:7.2f} {rs['20m']['SR']['pct']:7.2f} {rs['30m']['SR']['pct']:7.2f} "
-            f"{tv['Visible_gt0px']['pct']:7.2f} {tv['visibility_area_sensitivity']['>=2.0%']['pct']:8.2f} "
-            f"{tv['VC_0.20']['pct']:6.2f} {js['SR_and_Visible']['pct']:7.2f}"
+            f"{split:<15} {r['n']:4d} {r['NE_m']:7.2f} "
+            f"{rs['10m']['SR_pct']:7.2f} {rs['20m']['SR_pct']:7.2f} {rs['50m']['SR_pct']:7.2f} "
+            f"{va['>0px']:7.2f} {va['>=2.0%']:8.2f} {r['VC20_pct']:6.2f} {r['SR_and_Vis_pct']:7.2f}"
         )
 
-    # --- Fixed-path stopping counterfactual & 3 endpoint grounding quantities ---
-    cf = audited["terminal_intervention_and_counterfactual"]
-    live = cf["live_m1_plus_terminal"]
-    fixed = cf["fixed_path_counterfactual_on_m1_onboard"]
-    eg_tu = audited["deployed_endpoint_grounding"]["test_unseen"]
+    # --- Table 10: Task-type concentration (test_unseen) ---
+    tu_t = tasks["test_unseen"]
+    fl_sr = tu_t["facility_navigation"]["SR_k"] + tu_t["landmark_navigation"]["SR_k"]
+    assert fl_sr == 14 and t_term["SR_k"] == 15
+
+    # --- Fixed-path stopping counterfactual & deployed endpoint grounding ---
+    live = term_audit["live_test_unseen"]
+    fixed = term_audit["fixed_path_cf"]
+    eg_tu = grounding["test_unseen"]
     print("\n=== Endpoint Grounding & Fixed-Path Counterfactual (test_unseen, N = 465) ===")
-    print(f"  Global deployed top-1 candidate identity accuracy : {eg_tu['top1_hits']}/{eg_tu['n']} ({eg_tu['top1_acc_pct']:.2f}%)")
-    print(f"  Controlled <400m routes (Facility/Land vs Crop/An): {eg_tu['by_route_length']['<400m']['facility_landmark']['acc_pct']:.1f}% vs {eg_tu['by_route_length']['<400m']['crop_anomaly']['acc_pct']:.1f}%")
-    print(f"  Executed override candidate identity accuracy     : {live['executed_override_candidate_identity_hits']}/{live['executed_stop_episodes']} ({live['executed_override_candidate_identity_pct']:.1f}%)")
-    print(f"  Executed override navigation success (<= 20 m)    : {live['executed_override_navigation_successes']}/{live['executed_stop_episodes']} ({live['executed_override_navigation_success_pct']:.1f}%)")
-    xt = live["executed_override_2x2_crosstab"]
-    print(f"  Executed override 2x2 (id_hit, success)           : (T,T)={xt['id_hit_and_nav_success']}, (T,F)={xt['id_hit_and_nav_fail']}, (F,F)={xt['id_wrong_and_nav_fail']}, (F,T)={xt['id_wrong_and_nav_success']}")
-    print(f"  3090 +Terminal 8 successes by task                : {live['successes_by_task']}")
-    print(f"  Fixed-path counterfactual (frozen Onboard poses)  : SR {fixed['counterfactual_SR_k']}/{fixed['n']} ({fixed['counterfactual_SR_pct']:.2f}%, p={fixed['counterfactual_SR_mcnemar_p']:.4f}), OSR {fixed['counterfactual_OSR_k']}/{fixed['n']} ({fixed['counterfactual_OSR_pct']:.2f}% <= 3.87%)")
+    print(f"  Global deployed top-1 candidate identity accuracy : {eg_tu['hits']}/{eg_tu['n']} ({eg_tu['acc_pct']:.2f}%)")
+    print(f"  Executed override candidate identity accuracy     : {live['exec_ov_hit_id']}/{live['exec_override_episodes']} ({100*live['exec_ov_hit_id']/live['exec_override_episodes']:.1f}%)")
+    print(f"  Executed override navigation success (<= 20 m)    : {live['exec_ov_success']}/{live['exec_override_episodes']} ({100*live['exec_ov_success']/live['exec_override_episodes']:.1f}%)")
+    print(f"  Fixed-path counterfactual (frozen Onboard poses)  : SR {fixed['cf_SR_k']}/{fixed['n']} ({fixed['cf_SR_pct']:.2f}%, p={fixed['cf_SR_mcnemar_p']:.4f}), OSR {fixed['cf_OSR_k']}/{fixed['n']} ({fixed['cf_OSR_pct']:.2f}% <= 7.31%)")
 
-    ray = audited["qwen3_initial_heading_ray_audit"]
-    print(f"  Qwen3 OSR on initial-heading rays (<=20 m)        : {ray['qwen3_osr_on_ray']}/{ray['qwen3_osr_total']} ({ray['qwen3_osr_on_ray_pct']:.1f}%; {ray['qwen3_osr_rate_on_ray_pct']:.1f}% on-ray vs {ray['qwen3_osr_rate_off_ray_pct']:.1f}% off-ray)")
-
-    assert eg_tu["top1_hits"] == 193 and abs(eg_tu["top1_acc_pct"] - 41.51) < 0.02
-    assert live["executed_override_candidate_identity_hits"] == 10 and live["executed_stop_episodes"] == 25
-    assert xt["id_hit_and_nav_success"] == 8 and xt["id_wrong_and_nav_fail"] == 15 and xt["id_hit_and_nav_fail"] == 2
-    assert fixed["counterfactual_SR_k"] == 5 and fixed["counterfactual_OSR_k"] == 16
-    assert ray["qwen3_osr_on_ray"] == 56 and ray["qwen3_osr_total"] == 58
+    assert eg_tu["hits"] == 193 and abs(eg_tu["acc_pct"] - 41.51) < 0.02
+    assert live["exec_override_episodes"] == 39 and live["exec_ov_hit_id"] == 18 and live["exec_ov_success"] == 12
+    assert fixed["cf_SR_k"] == 4 and fixed["cf_OSR_k"] == 32
+    assert paired["M1_test_unseen_onboard__vs__M2_mem_k2_uniform_test465"]["NE_delta_m"] == -38.1
+    assert paired["M1_test_unseen_onboard__vs__M2_inst_blank_test465"]["NE_delta_m"] == -57.87
 
     # --- 72-scene agronomic diagnostics ---
     d72 = agronomic["scene_distractor_density"]["overall_72_scenes"]
@@ -118,7 +129,7 @@ def main() -> None:
     )
     assert d72["scenes"] == 72 and abs(d72["mean_same_crop_plots"] - 17.76) < 0.01
 
-    print("\n[PASS] All manuscript tables, counterfactuals, and agronomic diagnostics verified consistently.")
+    print("\n[PASS] All unified RTX 3090 manuscript tables, counterfactuals, and agronomic diagnostics verified.")
 
 
 if __name__ == "__main__":

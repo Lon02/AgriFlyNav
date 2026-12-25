@@ -45,159 +45,97 @@
   },
   "flight_efficiency_and_gsd": {
     "val_seen": {
-      "episodes": 297,
-      "mean_path_ratio": 1.06,
-      "mean_term_alt_m": 10.86,
-      "mean_nadir_gsd_cm": 3.39,
+      "mean_alt_m": 12.11,
+      "mean_nadir_gsd_cm": 3.78,
       "by_family": {
         "v1_regular": {
-          "episodes": 126,
-          "SR_pct": 6.35,
-          "OSR_pct": 11.9,
-          "NE_m": 157.5,
-          "mean_path_ratio": 1.08,
-          "mean_term_alt_m": 9.27,
-          "mean_nadir_gsd_cm": 2.9
+          "n": 126,
+          "mean_alt_m": 10.67,
+          "mean_nadir_gsd_cm": 3.33
         },
         "v2_rural": {
-          "episodes": 105,
-          "SR_pct": 6.67,
-          "OSR_pct": 15.24,
-          "NE_m": 191.3,
-          "mean_path_ratio": 1.01,
-          "mean_term_alt_m": 8.69,
-          "mean_nadir_gsd_cm": 2.71
+          "n": 105,
+          "mean_alt_m": 10.68,
+          "mean_nadir_gsd_cm": 3.34
         },
         "v3_large": {
-          "episodes": 66,
-          "SR_pct": 0.0,
-          "OSR_pct": 7.58,
-          "NE_m": 358.6,
-          "mean_path_ratio": 1.1,
-          "mean_term_alt_m": 17.33,
-          "mean_nadir_gsd_cm": 5.42
+          "n": 66,
+          "mean_alt_m": 17.15,
+          "mean_nadir_gsd_cm": 5.36
         }
       }
     },
     "val_unseen": {
-      "episodes": 465,
-      "mean_path_ratio": 1.05,
-      "mean_term_alt_m": 11.26,
-      "mean_nadir_gsd_cm": 3.52,
+      "mean_alt_m": 11.87,
+      "mean_nadir_gsd_cm": 3.71,
       "by_family": {
         "v1_regular": {
-          "episodes": 132,
-          "SR_pct": 2.27,
-          "OSR_pct": 5.3,
-          "NE_m": 173.6,
-          "mean_path_ratio": 1.08,
-          "mean_term_alt_m": 8.48,
-          "mean_nadir_gsd_cm": 2.65
+          "n": 132,
+          "mean_alt_m": 8.76,
+          "mean_nadir_gsd_cm": 2.74
         },
         "v2_rural": {
-          "episodes": 167,
-          "SR_pct": 3.59,
-          "OSR_pct": 8.38,
-          "NE_m": 191.8,
-          "mean_path_ratio": 1.02,
-          "mean_term_alt_m": 8.22,
-          "mean_nadir_gsd_cm": 2.57
+          "n": 167,
+          "mean_alt_m": 10.06,
+          "mean_nadir_gsd_cm": 3.14
         },
         "v3_large": {
-          "episodes": 166,
-          "SR_pct": 0.6,
-          "OSR_pct": 4.22,
-          "NE_m": 445.0,
-          "mean_path_ratio": 1.04,
-          "mean_term_alt_m": 16.54,
-          "mean_nadir_gsd_cm": 5.17
+          "n": 166,
+          "mean_alt_m": 16.16,
+          "mean_nadir_gsd_cm": 5.05
         }
       }
     },
     "test_unseen": {
-      "episodes": 465,
-      "mean_path_ratio": 1.07,
-      "mean_term_alt_m": 10.84,
-      "mean_nadir_gsd_cm": 3.39,
+      "mean_alt_m": 12.47,
+      "mean_nadir_gsd_cm": 3.9,
       "by_family": {
         "v1_regular": {
-          "episodes": 132,
-          "SR_pct": 4.55,
-          "OSR_pct": 11.36,
-          "NE_m": 157.2,
-          "mean_path_ratio": 1.14,
-          "mean_term_alt_m": 8.0,
-          "mean_nadir_gsd_cm": 2.5
+          "n": 132,
+          "mean_alt_m": 9.5,
+          "mean_nadir_gsd_cm": 2.97
         },
         "v2_rural": {
-          "episodes": 166,
-          "SR_pct": 3.01,
-          "OSR_pct": 11.45,
-          "NE_m": 182.7,
-          "mean_path_ratio": 1.04,
-          "mean_term_alt_m": 8.3,
-          "mean_nadir_gsd_cm": 2.59
+          "n": 166,
+          "mean_alt_m": 9.63,
+          "mean_nadir_gsd_cm": 3.01
         },
         "v3_large": {
-          "episodes": 167,
-          "SR_pct": 0.6,
-          "OSR_pct": 6.59,
-          "NE_m": 430.1,
-          "mean_path_ratio": 1.05,
-          "mean_term_alt_m": 15.62,
-          "mean_nadir_gsd_cm": 4.88
+          "n": 167,
+          "mean_alt_m": 17.64,
+          "mean_nadir_gsd_cm": 5.51
         }
       }
     },
     "unseen_crop": {
-      "episodes": 469,
-      "mean_path_ratio": 1.09,
-      "mean_term_alt_m": 12.25,
-      "mean_nadir_gsd_cm": 3.83,
+      "mean_alt_m": 12.57,
+      "mean_nadir_gsd_cm": 3.93,
       "by_family": {
         "v1_regular": {
-          "episodes": 136,
-          "SR_pct": 2.21,
-          "OSR_pct": 5.15,
-          "NE_m": 164.3,
-          "mean_path_ratio": 1.04,
-          "mean_term_alt_m": 9.1,
+          "n": 136,
+          "mean_alt_m": 9.08,
           "mean_nadir_gsd_cm": 2.84
         },
         "v2_rural": {
-          "episodes": 166,
-          "SR_pct": 3.61,
-          "OSR_pct": 9.04,
-          "NE_m": 191.5,
-          "mean_path_ratio": 1.12,
-          "mean_term_alt_m": 9.94,
-          "mean_nadir_gsd_cm": 3.11
+          "n": 166,
+          "mean_alt_m": 10.43,
+          "mean_nadir_gsd_cm": 3.26
         },
         "v3_large": {
-          "episodes": 167,
-          "SR_pct": 1.2,
-          "OSR_pct": 4.19,
-          "NE_m": 409.7,
-          "mean_path_ratio": 1.1,
-          "mean_term_alt_m": 17.11,
-          "mean_nadir_gsd_cm": 5.35
+          "n": 167,
+          "mean_alt_m": 17.52,
+          "mean_nadir_gsd_cm": 5.48
         }
       }
     },
     "unseen_layout": {
-      "episodes": 167,
-      "mean_path_ratio": 1.06,
-      "mean_term_alt_m": 17.66,
-      "mean_nadir_gsd_cm": 5.52,
+      "mean_alt_m": 17.61,
+      "mean_nadir_gsd_cm": 5.5,
       "by_family": {
         "v3_large": {
-          "episodes": 167,
-          "SR_pct": 1.8,
-          "OSR_pct": 5.99,
-          "NE_m": 421.8,
-          "mean_path_ratio": 1.06,
-          "mean_term_alt_m": 17.66,
-          "mean_nadir_gsd_cm": 5.52
+          "n": 167,
+          "mean_alt_m": 17.61,
+          "mean_nadir_gsd_cm": 5.5
         }
       }
     }
